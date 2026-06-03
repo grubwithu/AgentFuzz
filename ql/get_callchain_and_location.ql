@@ -1,12 +1,14 @@
 /**
- * @id py-qs/caller
+ * @id js-qs/caller
  * @severity warning
  * @precision low
- * @description just a simple test ql file for caller
+ * @description Extract call chains and sink locations for AgentFuzz
  * @kind problem
  */
 
- import call.call
- import util.util
- from Source source
- select source, "$@", "$@",  source.getPathStr()
+import javascript
+import call.call
+import util.util
+
+from Source source
+select source, "$@", "$@", source.getPathStr()

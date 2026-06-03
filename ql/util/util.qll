@@ -1,14 +1,13 @@
-import python
+import javascript
 
 // deprecated
 predicate isIncludeLocation(Location loc) {
     not exists(loc.toString().indexOf("test")) 
     and not exists(loc.toString().indexOf("miniconda")) 
-    and not exists(loc.toString().indexOf("demo")) 
+    and not exists(loc.toString().indexOf("demo"))
     and not exists(loc.toString().indexOf("example"))
     and not exists(loc.toString().indexOf("qltracer"))
     and not exists(loc.toString().indexOf("newrepo"))
-    and not exists(loc.toString().indexOf("Python39"))
  }
 
  string locStr(Location loc) {
@@ -28,11 +27,11 @@ predicate isIncludeLocation(Location loc) {
  }
 
  string getBlacklist() {
-    result = ["test", "miniconda", "demo", "example", "qltracer", "newrepo", "Python39"]
+    result = ["test", "miniconda", "demo", "example", "qltracer", "newrepo"]
  }
 
  string getStrFuncName() {
-   result = ["split", "index", "rindex"]
+   result = ["split", "indexOf", "lastIndexOf"]
  }
 
  int getDepthLimit() {

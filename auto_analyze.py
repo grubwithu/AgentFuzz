@@ -1,8 +1,8 @@
 import os
 import subprocess
 
-DB_HOME = "/path/to/database"
-arg_dbname = "TaskWeaver"
+DB_HOME = "./"
+arg_dbname = "opencode.db"
 QUERY_HOME = './ql'
 SARIF_HOME = './sarif'
 arg_os = None
@@ -33,18 +33,8 @@ analyze_db("get_dataflow_str_constraint.ql", db, dsc_sarif)
 
 run = True
 
-output_dir = os.path.join("output", db)
-if arg_os:
-    output_dir = os.path.join(output_dir, arg_os)
-cmd = ["python", "generate_hook.py", "--filename", os.path.join(SARIF_HOME, location_sarif), "--enter_hook_path", os.path.join(output_dir, "enter_hook.json"), "--oracle_path", os.path.join(output_dir, "oracle.json")]
+# 使用新的 JS 输出脚本替代旧的 generate_*.py
+cmd = ["python", "generate_js_output.py"]
 print(cmd)
 if run: 
-    subprocess.run(cmd)
-cmd = ["python", "generate_if.py", "--filename", os.path.join(SARIF_HOME, if_sarif), "--output", os.path.join(output_dir, db + "-if.json")]
-print(cmd)
-if run:
-    subprocess.run(cmd)
-cmd = ["python", "generate_dsc.py", "--filename", os.path.join(SARIF_HOME, dsc_sarif), "--output", os.path.join(output_dir, db + "-dsc.json")]
-print(cmd)
-if run:
     subprocess.run(cmd)
